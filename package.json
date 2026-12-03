@@ -1,0 +1,25 @@
+{
+  "name": "railbook-booking-simulator",
+  "version": "1.0.0",
+  "description": "RailBook: Train Ticket Booking Simulator & Trace Analyzer - Computer Systems Design (CSD) Project",
+  "main": "server/index.js",
+  "scripts": {
+    "server": "cd server && node index.js",
+    "client": "cd client && npm run dev",
+    "dev:server": "cd server && node index.js",
+    "dev:client": "cd client && npm run dev",
+    "build:client": "cd client && npm run build",
+    "generate-dataset": "cd server && node scripts/generateDataset.js",
+    "test:sim": "cd server && node -e \"const { SimulationEngine } = require('./src/simulationEngine'); const db = require('./src/database'); db.initializeDb(); const trains = db.getDb().prepare('SELECT * FROM trains LIMIT 10').all(); const engine = new SimulationEngine({ strategy: 'FCFS', demandPattern: 'steady', duration: 5, requestRate: 10, trains }); engine.run().then(m => console.log('Sim ok:', m.summary));\""
+  },
+  "keywords": [
+    "booking-simulator",
+    "trace-analysis",
+    "csd-project",
+    "queue-management",
+    "fair-allocation",
+    "discrete-event-simulation"
+  ],
+  "author": "CSD Team",
+  "license": "MIT"
+}

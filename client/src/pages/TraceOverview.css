@@ -1,0 +1,54 @@
+.overview-action { display:inline-flex; flex:0 0 auto; align-items:center; gap:13px; padding:10px 14px; border:1px solid #cfe6df; border-radius:9px; background:#f3faf7; color:#187d6e; font-size:10px; font-weight:800; text-decoration:none; transition:.16s; }
+.overview-action:hover { background:#e8f5f0; transform:translateY(-1px); }
+.overview-action span { font-size:14px; }
+.overview-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:13px; }
+.overview-charts { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(260px,.82fr); gap:11px; margin-bottom:12px; }
+.overview-chart-tall { height:260px; margin-top:12px; }
+.overview-status { display:flex; flex-direction:column; }
+.overview-donut { position:relative; width:100%; height:175px; }
+.overview-donut-center { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; flex-direction:column; pointer-events:none; }
+.overview-donut-center strong { color:#2b3f54; font:800 19px 'Manrope',sans-serif; letter-spacing:-.05em; }
+.overview-donut-center small { margin-top:2px; color:#98a4b0; font-size:8px; }
+.overview-legend { display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:0 4px; }
+.overview-legend span { display:flex; align-items:center; gap:6px; color:#8491a0; font-size:8px; }
+.overview-legend i { width:6px; height:6px; border-radius:50%; }
+.overview-legend b { margin-left:auto; color:#516478; font-size:8px; }
+.payment-note { display:flex; align-items:center; justify-content:space-between; margin-top:14px; padding:10px 9px 0; border-top:1px solid #edf0f3; color:#8a97a5; font-size:9px; }
+.payment-note strong { color:#18816e; font:800 13px 'Manrope',sans-serif; }
+.secondary-charts { grid-template-columns:1fr 1fr; }
+.overview-chart-short { height:205px; margin-top:10px; }
+.top-trains-card { margin-bottom:13px; }
+.top-trains-grid { display:grid; grid-template-columns:1fr 1fr; column-gap:34px; row-gap:7px; margin-top:14px; }
+.top-train-row { display:grid; grid-template-columns:22px 90px minmax(40px,1fr) 45px; align-items:center; gap:8px; min-width:0; }
+.train-rank { color:#aab4bf; font:700 8px ui-monospace,monospace; }
+.train-code { overflow:hidden; color:#52677b; font:700 9px ui-monospace,monospace; text-overflow:ellipsis; }
+.train-bar-track { height:5px; overflow:hidden; border-radius:5px; background:#eff3f4; }
+.train-bar-track i { display:block; height:100%; border-radius:5px; background:linear-gradient(90deg,#52a899,#98d2c2); }
+.top-train-row>strong { color:#64768a; font:700 9px 'Manrope',sans-serif; text-align:right; }
+.data-integrity-note { display:flex; gap:11px; padding:14px 15px; border:1px solid #eee4d2; border-radius:11px; background:#fffbf3; }
+.integrity-icon { display:grid; flex:0 0 21px; width:21px; height:21px; place-items:center; border-radius:50%; background:#f6ead1; color:#a77932; font:700 11px Georgia,serif; }
+.data-integrity-note strong { color:#7b612e; font-size:10px; }
+.data-integrity-note p { margin:4px 0 0; color:#8d7c5e; font-size:9px; line-height:1.65; }
+.data-integrity-note code { padding:1px 4px; border-radius:4px; background:#f8f0e1; color:#896d39; font-size:8px; }
+@media(max-width:1000px) {
+  .overview-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .overview-charts { grid-template-columns:1fr; }
+  .overview-status { display:grid; grid-template-columns:1fr 170px; align-items:center; }
+  .overview-status .chart-title { grid-column:1/-1; }
+  .overview-status .overview-donut { grid-column:2; grid-row:2/4; }
+  .overview-status .overview-legend { grid-column:1; grid-row:2; }
+  .overview-status .payment-note { grid-column:1; grid-row:3; }
+}
+@media(max-width:700px) {
+  .overview-action { align-self:flex-start; }
+  .secondary-charts { grid-template-columns:1fr; }
+  .top-trains-grid { grid-template-columns:1fr; }
+  .overview-chart-tall { height:220px; }
+}
+@media(max-width:480px) {
+  .overview-metrics { gap:7px; }
+  .overview-status { display:block; }
+  .overview-status .overview-donut { height:150px; }
+  .overview-status .payment-note { margin-top:11px; }
+  .top-train-row { grid-template-columns:20px 78px minmax(36px,1fr) 38px; }
+}

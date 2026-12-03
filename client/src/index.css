@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #1e2e41;
+  background: #f4f7fa;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --ink: #1e2e41;
+  --muted: #758397;
+  --line: #e8edf2;
+  --paper: #fff;
+  --wash: #f4f7fa;
+  --teal: #147d70;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { min-width: 320px; min-height: 100%; margin: 0; }
+body { background: var(--wash); color: var(--ink); font-family: 'DM Sans', sans-serif; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+::selection { background: #cfece5; color: #123f39; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #f4f7fa; }
+::-webkit-scrollbar-thumb { background: #c8d3dd; border-radius: 8px; }
+
+.rail-app-shell { min-height: 100vh; }
+.rail-sidebar { position: fixed; inset: 0 auto 0 0; z-index: 40; display: flex; width: 252px; flex-direction: column; background: #fff; border-right: 1px solid #e9eef2; box-shadow: 3px 0 20px #253e5707; }
+.rail-brand { display: flex; align-items: center; gap: 12px; padding: 27px 22px 24px; border-bottom: 1px solid #eff2f5; }
+.rail-brand-icon { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 13px; background: linear-gradient(145deg,#117e70,#45a38f); color: white; font: 800 13px 'Manrope', sans-serif; letter-spacing: .08em; box-shadow: 0 5px 14px #17816e30; }
+.rail-brand strong { display: block; color: #23364b; font: 800 17px 'Manrope', sans-serif; letter-spacing: -.035em; }
+.rail-brand span { display: block; margin-top: 2px; color: #8a97a6; font-size: 10px; letter-spacing: .035em; }
+.rail-section-label { margin: 29px 20px 10px; color: #a2adba; font-size: 9px; font-weight: 700; letter-spacing: .15em; }
+.rail-nav { display: grid; gap: 5px; padding: 0 12px; }
+.rail-nav-link { position: relative; display: flex; align-items: center; gap: 11px; min-height: 43px; padding: 0 12px; border: 1px solid transparent; border-radius: 10px; color: #738195; font-size: 12px; font-weight: 600; text-decoration: none; transition: .18s ease; }
+.rail-nav-link:hover { background: #f5f8fa; color: #294254; }
+.rail-nav-link.active { border-color: #d9eee9; background: #eef8f5; color: #127b6d; }
+.rail-nav-icon { display: grid; width: 24px; height: 24px; place-items: center; border-radius: 7px; background: #f0f4f6; color: #718394; font-size: 15px; }
+.rail-nav-link.active .rail-nav-icon { background: #d8eee7; color: #147d70; }
+.nav-live-dot { width: 6px; height: 6px; margin-left: auto; border-radius: 50%; background: #39a48b; box-shadow: 0 0 0 3px #dff2ec; }
+.rail-sidebar-bottom { margin-top: auto; padding: 14px 13px 17px; }
+.rail-source-card { position: relative; padding: 13px; border: 1px solid #e8eef1; border-radius: 12px; background: linear-gradient(145deg,#f9fbfc,#f1f7f5); }
+.source-card-top { display: flex; align-items: center; gap: 7px; color: #9aa5b0; font-size: 8px; font-weight: 700; letter-spacing: .13em; }
+.source-pip { width: 6px; height: 6px; border-radius: 50%; background: #dda352; }
+.rail-source-card strong { display: block; margin-top: 9px; color: #42556a; font-size: 11px; }
+.rail-source-card small { display: block; margin-top: 3px; color: #8c99a7; font-size: 9px; }
+.synthetic-tag { display: inline-block; margin-top: 10px; padding: 3px 6px; border-radius: 4px; background: #fff3df; color: #a8752b; font-size: 8px; font-weight: 800; letter-spacing: .08em; }
+.rail-owner { display: flex; align-items: center; gap: 9px; margin-top: 14px; padding: 13px 4px 0; border-top: 1px solid #edf0f3; }
+.rail-avatar { display: grid; width: 29px; height: 29px; place-items: center; border: 1px solid #e4e9ee; border-radius: 50%; background: #f5f7f9; color: #708193; font-size: 9px; font-weight: 700; }
+.rail-owner strong { display: block; color: #526277; font-size: 9px; }
+.rail-owner small { display: block; margin-top: 2px; color: #9aa5b1; font-size: 8px; }
+.rail-main-column { min-height: 100vh; margin-left: 252px; }
+.rail-page-main { width: 100%; max-width: 1720px; min-height: calc(100vh - 52px); margin: 0 auto; padding: 34px clamp(22px,3.2vw,52px) 24px; }
+.rail-app-footer { display: flex; justify-content: space-between; gap: 16px; padding: 15px clamp(22px,3.2vw,52px); border-top: 1px solid #e8edf1; color: #9aa6b2; font-size: 8px; letter-spacing: .08em; }
+.rail-app-footer span:last-child { letter-spacing: .015em; text-align: right; }
+.rail-mobile-header { display: none; }
+.rail-overlay { display: none; }
+
+@media (max-width: 800px) {
+  .rail-sidebar { transform: translateX(-102%); transition: transform .24s ease; }
+  .rail-sidebar.sidebar-open { transform: translateX(0); }
+  .rail-overlay { position: fixed; inset: 0; z-index: 35; display: block; border: 0; background: #20334955; backdrop-filter: blur(2px); }
+  .rail-main-column { margin-left: 0; }
+  .rail-mobile-header { position: sticky; top: 0; z-index: 25; display: flex; align-items: center; gap: 10px; height: 57px; padding: 0 16px; border-bottom: 1px solid #e8edf1; background: #ffffffeb; backdrop-filter: blur(12px); }
+  .rail-mobile-header button { width: 29px; height: 29px; border: 0; border-radius: 7px; background: #f1f5f7; color: #486075; }
+  .rail-mobile-header .rail-brand-icon { width: 30px; height: 30px; border-radius: 9px; font-size: 9px; }
+  .rail-mobile-header strong { color: #26384b; font: 800 13px 'Manrope',sans-serif; }
+  .mobile-status { display: flex; align-items: center; gap: 5px; margin-left: auto; color: #8593a2; font-size: 8px; font-weight: 700; letter-spacing: .08em; }
+  .mobile-status i { width: 5px; height: 5px; border-radius: 50%; background: #2a9a7b; }
+  .rail-page-main { padding: 23px 15px 20px; }
+  .rail-app-footer { flex-direction: column; padding: 14px 16px; }
+  .rail-app-footer span:last-child { text-align: left; }
+}

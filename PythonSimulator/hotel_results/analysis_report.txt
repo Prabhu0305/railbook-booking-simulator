@@ -1,0 +1,16 @@
+HOTEL BOOKING DEMAND — STRATEGY SIMULATION
+================================================
+Source rows: 119,390
+Scenario windows: 7,612
+Hotels: City Hotel, Resort Hotel
+Capacity: 70% of observed reservations in each date/room-type window (inventory not published).
+Modeled payment success: 98%; overbooking: 0%; random seed: 42.
+
+Overall strategy comparison:
+                strategy  windows  requests  confirmed  cancelled  no_show  walked  waitlisted  payment_failed     revenue  confirmation_rate_pct
+First come, first served     7612    119390      68532      42821     1205       0        6139             693 24256744.08                   57.4
+          Random lottery     7612    119390      68532      42821     1205       0        6139             693 23950319.91                   57.4
+ Contract/group priority     7612    119390      68532      42821     1205       0        6139             693 24252840.88                   57.4
+     Channel round robin     7612    119390      68532      42821     1205       0        6139             693 24082125.20                   57.4
+
+Historical and simulated outputs are separate. See data/README.md for source and attribution.
